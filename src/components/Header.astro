@@ -1,0 +1,111 @@
+
+---
+const githubUrl = 'https://github.com/PatricioMondaca';
+---
+
+<header class="header">
+    <div class="container navigation">
+
+        <a href="/" class="brand">
+            <span class="logo">PM</span>
+            <span>Engineering<span class="dot">.</span></span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/#explore">Engineering</a>
+            <a href="/#personal">Personal</a>
+            <a href="/#about">About</a>
+        </nav>
+
+        <a
+            class="github"
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+            >
+                <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.73 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.01-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.09 1.15a10.72 10.72 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3.01 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/>
+            </svg>
+            GitHub
+        </a>
+
+    </div>
+</header>
+
+<style>
+    .header {
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-bg);
+    }
+
+    .navigation {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .logo {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--color-accent);
+        color: white;
+    }
+
+    .dot {
+        color: var(--color-primary);
+    }
+
+    nav {
+        display: flex;
+        gap: 28px;
+        color: var(--color-text-secondary);
+    }
+
+    nav a:hover {
+        color: var(--color-primary);
+    }
+
+    .github {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--color-text-secondary);
+    }
+
+    .github:hover {
+        color: var(--color-text);
+    }
+
+    @media (max-width: 640px) {
+        .navigation {
+            flex-wrap: wrap;
+            padding-block: 16px;
+        }
+
+        nav {
+            order: 3;
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>

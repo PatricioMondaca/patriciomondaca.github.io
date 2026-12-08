@@ -1,0 +1,114 @@
+
+---
+import {
+    Network,
+    Code,
+    Cloud,
+    FlaskConical,
+    BookOpen,
+    Wrench,
+    ArrowRight,
+    ChartNoAxesCombined,
+    Gamepad2,
+    Guitar
+} from '@lucide/astro';
+
+import type { Category } from '../data/categories';
+
+interface Props {
+    category: Category;
+}
+
+const { category } = Astro.props;
+
+const icons = {
+    network: Network,
+    code: Code,
+    cloud: Cloud,
+    flask: FlaskConical,
+    book: BookOpen,
+    wrench: Wrench,
+    finance: ChartNoAxesCombined,
+    gaming: Gamepad2,
+    music: Guitar,
+};
+
+const Icon = icons[category.icon];
+---
+
+<a
+    href={category.href}
+    class="category-card"
+    style={`--card-color: ${category.color}`}
+>
+    <div class="icon-container">
+        <Icon size={26} stroke-width={1.8} />
+    </div>
+
+    <h3>{category.title}</h3>
+
+    <p>{category.description}</p>
+
+    <span class="explore-link">
+        Explore
+        <ArrowRight size={16} />
+    </span>
+</a>
+
+<style>
+    .category-card {
+        display: flex;
+        flex-direction: column;
+        padding: 28px;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        transition:
+            transform 0.2s ease,
+            background 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+        background: var(--color-surface-hover);
+        border-color: var(--card-color);
+    }
+
+    .icon-container {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--card-color);
+        background: color-mix(
+            in srgb,
+            var(--card-color) 12%,
+            transparent
+        );
+    }
+
+    h3 {
+        margin: 20px 0 8px;
+        font-size: 20px;
+        color: var(--color-text);
+    }
+
+    p {
+        margin: 0 0 24px;
+        color: var(--color-text-secondary);
+        font-size: 15px;
+        line-height: 1.7;
+        flex: 1;
+    }
+
+    .explore-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--card-color);
+        font-size: 14px;
+        font-weight: 600;
+    }
+</style>

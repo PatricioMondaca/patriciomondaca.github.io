@@ -1,0 +1,31 @@
+{
+  "name": "patriciomondaca.github.io",
+  "version": "1.0.0",
+  "description": "Personal engineering portfolio, architecture knowledge base and technical projects.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PatricioMondaca/patriciomondaca.github.io.git"
+  },
+  "keywords": [],
+  "author": "Patricio Mondaca",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/PatricioMondaca/patriciomondaca.github.io/issues"
+  },
+  "homepage": "https://github.com/PatricioMondaca/patriciomondaca.github.io#readme",
+  "dependencies": {
+    "@lucide/astro": "^1.88.0",
+    "astro": "^7.4.14"
+  },
+  "private": true,
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

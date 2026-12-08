@@ -1,0 +1,183 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import {
+    categories,
+    personalCategories
+} from '../data/categories';
+---
+
+<BaseLayout title="Patricio Mondaca | Engineering">
+
+    <Header />
+
+    <main class="container">
+
+        <section class="hero">
+
+            <span class="eyebrow">
+                SOFTWARE ENGINEERING & ARCHITECTURE
+            </span>
+
+            <h1>
+                Learn. Design.<br />
+                <span>Build. Share.</span>
+            </h1>
+
+            <p>
+                I'm Patricio Mondaca, a Software Engineer
+                exploring software architecture, cloud technologies
+                and distributed systems.
+            </p>
+
+            <div class="actions">
+                <a class="primary-button" href="#explore">
+                    Explore my engineering space →
+                </a>
+
+                <a class="secondary-button" href="https://github.com/PatricioMondaca">
+                    View GitHub
+                </a>
+            </div>
+
+        </section>
+
+        
+        <section id="explore">
+
+            <h2>Explore my engineering space</h2>
+
+            <p>Knowledge, experiments and technical projects.</p>
+
+            <div class="categories-grid">
+                {categories.map(category => (
+                    <CategoryCard category={category} />
+                ))}
+            </div>
+
+        </section>
+
+
+        <section id="personal">
+
+            <h2>Beyond Engineering</h2>
+
+            <p>
+                Personal interests, continuous learning
+                and creative projects.
+            </p>
+
+            <div class="categories-grid">
+                {personalCategories.map(category => (
+                    <CategoryCard category={category} />
+                ))}
+            </div>
+
+        </section>
+
+
+        <section id="about">
+            <h2>About me</h2>
+            <p>
+                Software Engineer and Senior Software Developer
+                based in Antofagasta, Chile.
+            </p>
+        </section>
+
+    </main>
+
+</BaseLayout>
+
+<style>
+    .hero {
+        padding: 110px 0;
+    }
+
+    .eyebrow {
+        color: var(--color-primary);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
+
+    h1 {
+        font-size: clamp(48px, 8vw, 88px);
+        line-height: 1.05;
+        letter-spacing: -3px;
+        margin: 24px 0;
+    }
+
+    h1 span {
+        color: var(--color-primary);
+    }
+
+    p {
+        color: var(--color-text-secondary);
+        font-size: 19px;
+        max-width: 650px;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        padding: 14px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .primary-button {
+        background: var(--color-accent);
+        color: white;
+    }
+
+    .primary-button:hover {
+        background: #1d4ed8;
+    }
+
+    .secondary-button {
+        border: 1px solid var(--color-border);
+    }
+
+    .secondary-button:hover {
+        background: var(--color-surface);
+    }
+
+    #explore,
+    #personal,
+    #about {
+        padding: 48px 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    @media (max-width: 640px) {
+        .hero {
+            padding: 72px 0;
+        }
+    }
+    .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 36px;
+    }
+
+    @media (max-width: 1000px) {
+        .categories-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 640px) {
+        .categories-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
