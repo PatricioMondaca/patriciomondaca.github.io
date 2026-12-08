@@ -60,3 +60,49 @@ button {
     background: var(--color-accent);
     color: white;
 }
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    /* Background colors */
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f1f5f9;
+    --color-border: #e2e8f0;
+
+    /* Brand colors */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-accent: #2563eb;
+
+    /* Text colors */
+    --color-text: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+}
+
+/* Category colors - Dark theme */
+:root {
+    --category-architecture: #60a5fa;
+    --category-development: #a78bfa;
+    --category-cloud: #fbbf24;
+    --category-labs: #34d399;
+    --category-journal: #f472b6;
+    --category-tools: #22d3ee;
+    --category-finance: #34d399;
+    --category-gaming: #a78bfa;
+    --category-music: #fb923c;
+}
+
+/* Category colors - Light theme */
+:root[data-theme="light"] {
+    --category-architecture: #2563eb;
+    --category-development: #7c3aed;
+    --category-cloud: #a16207;
+    --category-labs: #047857;
+    --category-journal: #be185d;
+    --category-tools: #0e7490;
+    --category-finance: #047857;
+    --category-gaming: #7c3aed;
+    --category-music: #c2410c;
+}

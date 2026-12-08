@@ -39,8 +39,8 @@ const Icon = icons[category.icon];
 <a
     href={category.href}
     class="category-card"
-    style={`--card-color: ${category.color}`}
->
+    style={`--card-color: var(--category-${category.id})`}>
+    
     <div class="icon-container">
         <Icon size={26} stroke-width={1.8} />
     </div>

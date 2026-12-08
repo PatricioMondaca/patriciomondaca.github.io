@@ -1,0 +1,191 @@
+
+---
+const nodes = [
+    { x: 200, y: 65, label: 'DESIGN', category: 'architecture' },
+    { x: 320, y: 130, label: 'CODE', category: 'development' },
+    { x: 320, y: 270, label: 'CLOUD', category: 'cloud' },
+    { x: 200, y: 335, label: 'DATA', category: 'labs' },
+    { x: 80, y: 270, label: 'APIs', category: 'tools' },
+    { x: 80, y: 130, label: 'LEARN', category: 'journal' },
+];
+---
+
+<div class="hero-visual" aria-hidden="true">
+
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Outer orbit -->
+        <circle
+            class="orbit outer-orbit"
+            cx="200"
+            cy="200"
+            r="160"
+        />
+
+        <!-- Inner orbit -->
+        <circle
+            class="orbit"
+            cx="200"
+            cy="200"
+            r="110"
+        />
+
+        <!-- Connected nodes -->
+        {nodes.map(node => (
+            <g style={`--node-color: var(--category-${node.category})`}>
+
+                <line
+                    class="connection"
+                    x1="200"
+                    y1="200"
+                    x2={node.x}
+                    y2={node.y}
+                />
+
+                <rect
+                    class="node"
+                    x={node.x - 34}
+                    y={node.y - 24}
+                    width="68"
+                    height="48"
+                    rx="10"
+                />
+
+                <text
+                    class="node-label"
+                    x={node.x}
+                    y={node.y}
+                >
+                    {node.label}
+                </text>
+
+            </g>
+        ))}
+
+        <!-- Central identity -->
+        <rect
+            class="central-glow"
+            x="145"
+            y="145"
+            width="110"
+            height="110"
+            rx="24"
+        />
+
+        <rect
+            class="central-node"
+            x="155"
+            y="155"
+            width="90"
+            height="90"
+            rx="20"
+        />
+
+        <text
+            class="central-label"
+            x="200"
+            y="200"
+        >
+            PM
+        </text>
+
+    </svg>
+
+</div>
+
+<style>
+    .hero-visual {
+        width: 100%;
+        max-width: 440px;
+        margin-inline: auto;
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .orbit {
+        fill: none;
+        stroke: var(--color-border);
+        stroke-width: 1.5;
+    }
+
+    .outer-orbit {
+        stroke-dasharray: 4 8;
+        transform-origin: center;
+        animation: rotate 90s linear infinite;
+    }
+
+    .connection {
+        stroke: var(--node-color);
+        stroke-width: 1.5;
+        stroke-dasharray: 5 5;
+        opacity: 0.4;
+        animation: flow 3s linear infinite;
+    }
+
+    .node {
+        fill: var(--color-surface);
+        stroke: var(--node-color);
+        stroke-width: 1;
+    }
+
+    .node-label {
+        fill: var(--node-color);
+        font-size: 14px;
+        font-weight: 600;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+
+    .central-glow {
+        fill: var(--color-accent);
+        opacity: 0.12;
+        animation: pulse 4s ease-in-out infinite;
+    }
+
+    .central-node {
+        fill: var(--color-accent);
+    }
+
+    .central-label {
+        fill: white;
+        font-size: 36px;
+        font-weight: 700;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+
+    @keyframes rotate {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes flow {
+        to {
+            stroke-dashoffset: -20;
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 0.12;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .outer-orbit,
+        .connection,
+        .central-glow {
+            animation: none;
+        }
+    }
+</style>

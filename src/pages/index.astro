@@ -7,6 +7,7 @@ import {
     categories,
     personalCategories
 } from '../data/categories';
+import HeroVisual from '../components/HeroVisual.astro';
 ---
 
 <BaseLayout title="Patricio Mondaca | Engineering">
@@ -15,34 +16,45 @@ import {
 
     <main class="container">
 
+        
         <section class="hero">
 
-            <span class="eyebrow">
-                SOFTWARE ENGINEERING & ARCHITECTURE
-            </span>
+            <div class="hero-content">
 
-            <h1>
-                Learn. Design.<br />
-                <span>Build. Share.</span>
-            </h1>
+                <span class="eyebrow">
+                    SOFTWARE ENGINEERING & ARCHITECTURE
+                </span>
 
-            <p>
-                I'm Patricio Mondaca, a Software Engineer
-                exploring software architecture, cloud technologies
-                and distributed systems.
-            </p>
+                <h1>
+                    Learn. Design.<br />
+                    <span>Build. Share.</span>
+                </h1>
 
-            <div class="actions">
-                <a class="primary-button" href="#explore">
-                    Explore my engineering space →
-                </a>
+                <p>
+                    I'm Patricio Mondaca, a Software Engineer
+                    exploring software architecture, cloud technologies
+                    and distributed systems.
+                </p>
 
-                <a class="secondary-button" href="https://github.com/PatricioMondaca">
-                    View GitHub
-                </a>
+                <div class="actions">
+                    <a class="primary-button" href="#explore">
+                        Explore my engineering space →
+                    </a>
+
+                    <a
+                        class="secondary-button"
+                        href="https://github.com/PatricioMondaca"
+                    >
+                        View GitHub
+                    </a>
+                </div>
+
             </div>
 
+            <HeroVisual />
+
         </section>
+
 
         
         <section id="explore">
@@ -92,7 +104,15 @@ import {
 
 <style>
     .hero {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        align-items: center;
+        gap: 48px;
         padding: 110px 0;
+    }
+
+    .hero-content {
+        min-width: 0;
     }
 
     .eyebrow {
@@ -180,4 +200,12 @@ import {
             grid-template-columns: 1fr;
         }
     }
+
+    @media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
 </style>
